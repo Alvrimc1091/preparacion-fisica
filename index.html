@@ -46,6 +46,7 @@ select{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-
 .pk2{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:var(--lime);white-space:nowrap;pointer-events:none}.rl{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed rgba(255,255,255,.65);pointer-events:none;z-index:2}.hrow{display:flex;gap:3px;height:16px}.hrow span{flex:1;display:flex;justify-content:center;align-items:flex-end}.pen.lg{width:40px;height:40px;font-size:22px;line-height:1;font-family:inherit}.pen:disabled{opacity:.35;cursor:default}
 .ch5{display:flex;gap:6px;margin-top:6px}.ch5 button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}.ch5 button[aria-pressed=true]{background:var(--lime);color:#262640;border-color:var(--lime)}
 svg{max-width:100%;height:auto}
+.lf{display:flex;flex-direction:column;gap:8px}
 .hcols>.col>:last-child{flex-grow:1}.hbt{display:block;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px}.hbt:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .card.mood{position:relative;z-index:0;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#41416E 0%,#303053 55%,#2F4B5C 100%);border:1px solid rgba(255,255,255,.1);padding:18px}
 .card.mood::before{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(212,245,60,.24),transparent 65%);pointer-events:none}
@@ -781,11 +782,11 @@ function authErr(m){m=String(m||"");if(/invitaci/i.test(m))return "El código de
 function showAuth(){var nv=document.querySelector("nav");if(nv)nv.style.display="none";var ap=document.getElementById("app");ap.className="";var su=TM.mode=="signup",f=TM.f;
  ap.innerHTML='<div class="card" style="margin-top:8vh"><div class="lab">Maratón de Santiago · 16 mayo 2027</div><h1 style="margin:8px 0 4px">Mi plan</h1><div class="mut">Cada persona tiene su propio espacio privado. Solo se comparte el resumen semanal si tú quieres.</div>'
  +'<div class="ch5" role="tablist" style="margin-top:14px"><button type="button" data-au="m-login" aria-pressed="'+(!su)+'" class="'+(!su?'on':'')+'">Entrar</button><button type="button" data-au="m-signup" aria-pressed="'+su+'" class="'+(su?'on':'')+'">Crear cuenta</button></div>'
- +'<form id="auf" style="display:flex;flex-direction:column;gap:10px;margin-top:14px" novalidate>'
- +(su?'<label class="mut">Tu nombre<input type="text" id="au-n" maxlength="40" autocomplete="given-name" value="'+esc(f.name)+'"></label>':'')
- +'<label class="mut">Correo<input type="email" id="au-e" autocomplete="email" inputmode="email" value="'+esc(f.email)+'"></label>'
- +'<label class="mut">Contraseña'+(su?' (mínimo 8 caracteres)':'')+'<input type="password" id="au-p" autocomplete="'+(su?'new-password':'current-password')+'"></label>'
- +(su?'<label class="mut">Código de invitación<input type="text" id="au-i" autocapitalize="characters" autocomplete="off" value="'+esc(f.inv)+'"></label>':'')
+ +'<form id="auf" style="display:flex;flex-direction:column;gap:14px;margin-top:14px" novalidate>'
+ +(su?'<label class="mut lf">Tu nombre<input type="text" id="au-n" maxlength="40" autocomplete="given-name" value="'+esc(f.name)+'"></label>':'')
+ +'<label class="mut lf">Correo<input type="email" id="au-e" autocomplete="email" inputmode="email" value="'+esc(f.email)+'"></label>'
+ +'<label class="mut lf">Contraseña'+(su?' (mínimo 8 caracteres)':'')+'<input type="password" id="au-p" autocomplete="'+(su?'new-password':'current-password')+'"></label>'
+ +(su?'<label class="mut lf">Código de invitación<input type="text" id="au-i" autocapitalize="characters" autocomplete="off" value="'+esc(f.inv)+'"></label>':'')
  +'<button class="go" type="submit" data-au="go"'+(TM.busy?' disabled':'')+'>'+(TM.busy?'Un momento…':su?'Crear cuenta':'Entrar')+'</button></form>'
  +(TM.amsg?'<div role="alert" style="margin-top:10px;color:#FFB4C8">'+esc(TM.amsg)+'</div>':'')+'</div>'}
 async function authGo(){var g=function(i){var e=document.getElementById(i);return e?e.value:""},su=TM.mode=="signup",em=g("au-e").trim(),pw=g("au-p");TM.f={name:g("au-n").trim(),email:em,inv:g("au-i").trim()};
@@ -837,7 +838,7 @@ function vTeam(){var cw=curW(),me=TM.user.id,ids=Object.keys(TM.people);if(ids.i
  h+='<div class="card"><div class="lab">Últimas semanas (km)</div><div style="overflow-x:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;font-weight:400" class="mut"></th>'+wl.map(function(w){return '<th class="mut" style="font-weight:400;padding:4px 6px;text-align:right">S'+w+'</th>'}).join("")+'</tr></thead><tbody>';
  info.forEach(function(x){h+='<tr><td style="padding:6px 6px 6px 0;white-space:nowrap">'+esc(x.nm)+'</td>'+wl.map(function(w){var v=x.m[w]?Number(x.m[w].km)||0:0;return '<td style="padding:6px;text-align:right">'+(v>0?r1(v):'–')+'</td>'}).join("")+'</tr>'});
  h+='</tbody></table></div></div>';
- h+='<div class="card"><div class="lab">Mi cuenta</div><div class="mut" style="margin:8px 0 0">'+esc(TM.user.email||"")+'</div><label class="mut" style="display:block;margin-top:10px">Mi nombre en el equipo<input type="text" id="tm-n" maxlength="40" value="'+esc(TM.name)+'"></label><div style="margin-top:8px"><button class="go" data-tm="name">Guardar nombre</button></div>'
+ h+='<div class="card"><div class="lab">Mi cuenta</div><div class="mut" style="margin:8px 0 0">'+esc(TM.user.email||"")+'</div><label class="mut lf" style="margin-top:10px">Mi nombre en el equipo<input type="text" id="tm-n" maxlength="40" value="'+esc(TM.name)+'"></label><div style="margin-top:8px"><button class="go" data-tm="name">Guardar nombre</button></div>'
  +'<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="tm-s" data-tms="1"'+(TM.share?' checked':'')+' style="margin-top:3px;width:20px;height:20px;accent-color:#D4F53C;flex:none"><span>Compartir mi resumen semanal (km y entrenos) con el equipo<span class="mut" style="display:block">Tus notas, peso, zapatillas y demás datos nunca se comparten.</span></span></label>'
  +'<div class="mut" style="margin-top:12px">Sincronización: '+(TM.sync=="ok"?'al día ✓':TM.sync=="pending"?'guardando…':TM.sync=="err"?'sin conexión, se reintentará':'lista')+'</div>'
  +(TM.msg?'<div style="margin-top:8px">'+esc(TM.msg)+'</div>':'')+'<div style="margin-top:12px"><button class="go" style="background:var(--bg);color:var(--fg);border:1px solid var(--line)" data-tm="out">Cerrar sesión</button></div></div></div></div>';
