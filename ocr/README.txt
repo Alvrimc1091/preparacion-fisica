@@ -1,0 +1,1 @@
+Lectura de texto en el navegador (OCR): Tesseract.js (Apache-2.0), tesseract.js-core (Apache-2.0) y datos de idioma ingles de tessdata_best (Apache-2.0). Se ejecuta en el telefono; ninguna imagen sale del dispositivo.
